@@ -35,6 +35,7 @@ describe('App shell', () => {
     const el = fixture.nativeElement as HTMLElement;
     const current = Array.from(el.querySelectorAll('nav a[aria-current="page"]'));
     expect(current.map(a => a.getAttribute('href'))).toEqual(['/workouts']);
+    expect(el.querySelector('main h1')?.textContent?.trim()).toBe('Workouts');
   });
 
   it('no longer renders the hello smoke test', async () => {
