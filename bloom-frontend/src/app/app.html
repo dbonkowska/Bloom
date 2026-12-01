@@ -1,6 +1,22 @@
-<main>
-  <h1>Bloom</h1>
-  <p>Backend says: {{ message() }}</p>
-</main>
+<div class="flex h-screen">
+  <aside class="w-64 shrink-0 border-r border-surface-200 bg-surface-50 p-4 flex flex-col gap-6">
+    <div class="text-2xl font-bold text-primary px-3">Bloom</div>
+    <nav class="flex flex-col gap-1">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-primary text-primary-contrast"
+          ariaCurrentWhenActive="page"
+          class="flex items-center gap-3 rounded-md px-3 py-2 text-surface-700 hover:bg-surface-100"
+        >
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
 
-<router-outlet />
+  <main class="flex-1 overflow-auto p-8">
+    <router-outlet />
+  </main>
+</div>

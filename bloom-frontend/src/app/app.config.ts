@@ -1,6 +1,8 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
 
 import { routes } from './app.routes';
 import { provideApiConfiguration } from './bloom-api/api-configuration';
@@ -10,6 +12,14 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(),
-    provideApiConfiguration('')
+    provideApiConfiguration(''),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+        options: {
+          cssLayer: { name: 'primeng', order: 'theme, base, primeng, utilities' }
+        }
+      }
+    })
   ]
 };
